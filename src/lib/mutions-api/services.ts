@@ -1,5 +1,9 @@
 import { ServiceData } from "@/app/dashboard/technician/add-services/type";
 import { MyService } from "@/app/dashboard/technician/my-services/services";
+import { getClientToken } from "../token/client-token";
+
+
+
 
 // Use the project's existing backend URL. NEXT_PUBLIC_BETTER_AUTH already points
 // to the Express server, so it is used as a fallback when the other variable is absent.
@@ -77,10 +81,12 @@ export const deleteService = async (serviceId: string) => {
 
 // customer bookings 
 export const createBooking = async (bookingData: object) => {
+    const token = await getClientToken();
     const res = await fetch(`${BASE_URL}/bookings`, {
         method: "POST",
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(bookingData)
     });
@@ -111,10 +117,12 @@ export const updateBookingStatus = async (
 
 //customer request cencel korte parbe 
 export const cancelBooking = async (bookingId: string, email: string) => {
+    const token = await getClientToken();
     const res = await fetch(`${BASE_URL}/bookings/${bookingId}/cancel`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ email }),
     });

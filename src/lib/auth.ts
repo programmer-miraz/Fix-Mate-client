@@ -3,6 +3,7 @@ import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 
 import { getPasswordErrors } from "@/lib/validation";
+import { jwt } from "better-auth/plugins";
 
 const client = new MongoClient(process.env.MONGO_DB_CLIENT_URI as string);
 const db = client.db("Fix-mate");
@@ -19,21 +20,21 @@ export const auth = betterAuth({
         defaultValue: "customer",
         required: false,
       },
-            
-        phone: {
-            type: "string",
-            required: false,
-        },
-        area: {
-            type: "string",
-            required: false,
-        },
-        bio: {
-            type: "string",
-            required: false,
-        },
 
-      
+      phone: {
+        type: "string",
+        required: false,
+      },
+      area: {
+        type: "string",
+        required: false,
+      },
+      bio: {
+        type: "string",
+        required: false,
+      },
+
+
     },
   },
 
@@ -63,7 +64,14 @@ export const auth = betterAuth({
     },
   },
 
-  
+  plugins: [jwt()],
+  session: {
+    cookieCache: {
+      enabled: true,
+      strategy: "jwt",
+      maxAge: 7 * 24 * 60 * 60
+    },
+  },
   database: mongodbAdapter(db, {
     client,
   }),

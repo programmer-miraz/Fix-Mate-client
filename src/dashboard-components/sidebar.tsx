@@ -45,10 +45,10 @@ type MenuItem = {
 // Menu items for each role — the values must match the role saved at sign-up
 const menuItemByRole: Record<string, MenuItem[]> = {
     customer: [
-           { id: 1, name: "Dashboard", url: "/dashboard/customer", icon: LayoutDashboard },
-    { id: 2, name: "My Bookings", url: "/dashboard/customer/bookings", icon: ClipboardList },
-    { id: 3, name: "Payments", url: "/dashboard/customer/payments", icon: CreditCard },
-  { id: 4, name: "Update-profile", url: "/dashboard/profile", icon: UserRoundPen },
+        { id: 1, name: "Dashboard", url: "/dashboard/customer", icon: LayoutDashboard },
+        { id: 2, name: "My Bookings", url: "/dashboard/customer/bookings", icon: ClipboardList },
+        { id: 3, name: "Payments", url: "/dashboard/customer/payments", icon: CreditCard },
+        { id: 4, name: "Update-profile", url: "/dashboard/profile", icon: UserRoundPen },
     ],
     technician: [
         { id: 1, name: "Deshboard", url: "/dashboard/technician", icon: LayoutDashboard },
@@ -60,7 +60,7 @@ const menuItemByRole: Record<string, MenuItem[]> = {
     admin: [
         { id: 1, name: "Deshboard", url: "/dashboard/admin", icon: LayoutDashboard },
         { id: 2, name: "Users", url: "/dashboard/admin/users", icon: Users },
-        { id: 3, name: "services", url: "/dashboard/admin/services", icon: Building2 },
+        { id: 3, name: "Services", url: "/dashboard/admin/services", icon: Wrench },
         { id: 4, name: "bookings", url: "/dashboard/admin/bookings", icon: Briefcase },
         { id: 5, name: "transactions", url: "/dashboard/admin/transactions", icon: CreditCard },
         { id: 6, name: "Update-profile", url: "/dashboard/profile", icon: UserRoundPen },

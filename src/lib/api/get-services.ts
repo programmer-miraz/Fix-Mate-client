@@ -1,4 +1,6 @@
-import { MyService } from "@/app/dashboard/technician/my-services/services";
+import { getClientToken } from "../token/client-token";
+
+
 
 const BASE_URL = process.env.NEXT_PUBLIC_BETTER_AUTH
 
@@ -34,12 +36,15 @@ export const getTechnicianBookings = async (email: string) => {
     return res.json();
 };
 
-
-
-
 // get customer my-booking=page
 export const getCustomerBookings = async (email: string) => {
-    const res = await fetch(`${BASE_URL}/bookings/my?email=${email}`);
+    const token = await getClientToken();
+    const res = await fetch(`${BASE_URL}/bookings/my?email=${email}`,
+        {
+            headers: {
+                authorization: `Bearer ${token}`,
+            }
+        });
 
     if (!res.ok) {
         throw new Error("Failed to fetch bookings");
