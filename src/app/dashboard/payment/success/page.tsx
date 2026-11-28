@@ -5,6 +5,7 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
+import Confetti from "@/components/Confetti";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BETTER_AUTH
 
@@ -67,7 +68,7 @@ function PaymentSuccessContent() {
         <div className="flex min-h-[70vh] items-center justify-center px-4">
             <div className="w-full max-w-md rounded-2xl border p-8 text-center shadow-lg">
                 <CheckCircle className="mx-auto mb-4 h-16 w-16 text-green-500" />
-
+                  <Confetti />
                 <h1 className="text-2xl font-bold">Payment Successful!</h1>
 
                 <p className="mt-2 text-gray-500">

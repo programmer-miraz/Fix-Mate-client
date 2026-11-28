@@ -27,6 +27,7 @@ import {
     Wrench,
     Building2,
     UserRound,
+    UserRoundPen,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import Link from "next/link"
@@ -47,14 +48,14 @@ const menuItemByRole: Record<string, MenuItem[]> = {
            { id: 1, name: "Dashboard", url: "/dashboard/customer", icon: LayoutDashboard },
     { id: 2, name: "My Bookings", url: "/dashboard/customer/bookings", icon: ClipboardList },
     { id: 3, name: "Payments", url: "/dashboard/customer/payments", icon: CreditCard },
-    { id: 4, name: "Update Profile", url: "/dashboard/profile", icon: UserRound },
+  { id: 4, name: "Update-profile", url: "/dashboard/profile", icon: UserRoundPen },
     ],
     technician: [
         { id: 1, name: "Deshboard", url: "/dashboard/technician", icon: LayoutDashboard },
         { id: 2, name: "add-services", url: "/dashboard/technician/add-services", icon: Plus },
         { id: 3, name: "my-services", url: "/dashboard/technician/my-services", icon: BriefcaseBusiness },
         { id: 4, name: "requests", url: "/dashboard/technician/requests", icon: ClipboardList },
-        { id: 5, name: "Settings", url: "/dashboard/technician/settings", icon: Settings },
+        { id: 5, name: "Update-profile", url: "/dashboard/profile", icon: UserRoundPen },
     ],
     admin: [
         { id: 1, name: "Deshboard", url: "/dashboard/admin", icon: LayoutDashboard },
@@ -62,7 +63,7 @@ const menuItemByRole: Record<string, MenuItem[]> = {
         { id: 3, name: "services", url: "/dashboard/admin/services", icon: Building2 },
         { id: 4, name: "bookings", url: "/dashboard/admin/bookings", icon: Briefcase },
         { id: 5, name: "transactions", url: "/dashboard/admin/transactions", icon: CreditCard },
-        { id: 6, name: "Settings", url: "/dashboard/admin/settings", icon: Settings },
+        { id: 6, name: "Update-profile", url: "/dashboard/profile", icon: UserRoundPen },
     ]
 }
 

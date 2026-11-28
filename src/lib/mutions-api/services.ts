@@ -158,3 +158,25 @@ export const updateServiceStatus = async (
 
     return res.json();
 };
+
+// update profile 
+export const updateUserProfile = async (
+    id: string,
+    profileData: {
+        name: string;
+        phone: string;
+        area: string;
+        bio: string;
+        image: string;
+    }
+) => {
+    const res = await fetch(`${BASE_URL}/users/${id}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(profileData),
+    });
+
+    return res.json();
+};
