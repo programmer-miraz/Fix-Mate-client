@@ -29,6 +29,7 @@ import {
     UserRound,
     UserRoundPen,
     Backpack,
+    ArrowLeft,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import Link from "next/link"
@@ -154,9 +155,13 @@ export function Deshboard_Sidebar() {
                             ))}
                         </SidebarMenu>
                     )}
-                    <div>
-                        <Link href="/">
-                            <button><Backpack/> Back to home</button>
+                    <div className="mt-3">
+                        <Link
+                            href="/"
+                            className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-2 py-2 text-sm font-semibold text-blue-600 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-600 hover:bg-blue-600 hover:text-white hover:shadow-lg"
+                        >
+                            <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
+                            Back to Home
                         </Link>
                     </div>
                 </SidebarGroup>

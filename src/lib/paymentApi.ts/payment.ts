@@ -1,14 +1,17 @@
+import { getClientToken } from "../token/client-token";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BETTER_AUTH
 
 export const handlePayment = async (bookingId: string) => {
     try {
+        const token = await getClientToken();
         const res = await fetch(
             `${BASE_URL}/api/payments/create-checkout-session`,
             {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
+                         authorization: `Bearer ${token}`,
                 },
                 body: JSON.stringify({ bookingId }),
             }

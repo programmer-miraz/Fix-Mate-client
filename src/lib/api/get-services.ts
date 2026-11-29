@@ -23,15 +23,16 @@ export const getServiceById = async (serviceId: string) => {
     return res.json();
 };
 
+
+////////////////////
 // get requests
 export const getTechnicianBookings = async (email: string) => {
-    const token = getClientToken()
-    const res = await fetch(`${BASE_URL}/bookings?technicianEmail=${email}`, {
+    const token = await getClientToken()
+    const res = await fetch(`${BASE_URL}/bookings?technicianEmail=${email}`,{
         headers: {
-            authorization: `Bearer ${token}`,
-        },
-    }
-    );
+                authorization: `Bearer ${token}`,
+            }
+    });
 
     if (!res.ok) {
         throw new Error("Failed to fetch bookings");

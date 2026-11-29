@@ -6,6 +6,8 @@ import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import Confetti from "@/components/Confetti";
+import { getClientToken } from "@/lib/token/client-token";
+
 
 const BASE_URL = process.env.NEXT_PUBLIC_BETTER_AUTH
 
@@ -22,6 +24,7 @@ function PaymentSuccessContent() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
+
     useEffect(() => {
         const verifyPayment = async () => {
             if (!sessionId) {
@@ -31,8 +34,15 @@ function PaymentSuccessContent() {
             }
 
             try {
+                const token = await getClientToken();
+
                 const res = await fetch(
-                    `${BASE_URL}/api/payments/verify?session_id=${sessionId}`
+                    `${BASE_URL}/api/payments/verify?session_id=${sessionId}`,
+                    {
+                        headers: {
+                            authorization: `Bearer ${token}`,
+                        },
+                    }
                 );
 
                 const data = await res.json();
@@ -56,6 +66,7 @@ function PaymentSuccessContent() {
         verifyPayment();
     }, [sessionId]);
 
+
     if (loading) {
         return <div className="py-20 text-center">Verifying payment...</div>;
     }
@@ -65,10 +76,10 @@ function PaymentSuccessContent() {
     }
 
     return (
-        <div className="flex min-h-[70vh] items-center justify-center px-4">
+        <div className="flex min-h-[70vha]  items-center justify-center p-4">
             <div className="w-full max-w-md rounded-2xl border p-8 text-center shadow-lg">
                 <CheckCircle className="mx-auto mb-4 h-16 w-16 text-green-500" />
-                  <Confetti />
+                <Confetti />
                 <h1 className="text-2xl font-bold">Payment Successful!</h1>
 
                 <p className="mt-2 text-gray-500">

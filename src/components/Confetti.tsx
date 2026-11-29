@@ -7,8 +7,9 @@ export default function Confetti() {
     useEffect(() => {
         const timer = setInterval(() => {
             // Left side
+            // Left side
             confetti({
-                particleCount: 5,
+                particleCount: 70,
                 spread: 70,
                 startVelocity: 45,
                 origin: { x: 0, y: 0.6 },
@@ -17,7 +18,7 @@ export default function Confetti() {
 
             // Right side
             confetti({
-                particleCount: 5,
+                particleCount: 70,
                 spread: 70,
                 startVelocity: 45,
                 origin: { x: 1, y: 0.6 },
@@ -27,7 +28,7 @@ export default function Confetti() {
 
         setTimeout(() => {
             clearInterval(timer);
-        }, 800);
+        }, 1000);
 
         return () => clearInterval(timer);
     }, []);

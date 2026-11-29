@@ -52,6 +52,7 @@ export const updateServiceAvailability = async (serviceId: string,
 };
 
 
+
 /// Edit my-services
 export const updateService = async (
     serviceId: string,
@@ -62,11 +63,12 @@ export const updateService = async (
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
+               authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
             ...data,
             approvalStatus: "pending",
-            authorization: `Bearer ${token}`,
+            
         }),
     });
 
@@ -199,7 +201,7 @@ export const updateUserProfile = async (
         image: string;
     }
 ) => {
-    const token = getClientToken()
+    const token = await getClientToken()
     const res = await fetch(`${BASE_URL}/users/${id}`, {
         method: "PATCH",
         headers: {
