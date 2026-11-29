@@ -28,6 +28,7 @@ import {
     Building2,
     UserRound,
     UserRoundPen,
+    Backpack,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import Link from "next/link"
@@ -153,6 +154,11 @@ export function Deshboard_Sidebar() {
                             ))}
                         </SidebarMenu>
                     )}
+                    <div>
+                        <Link href="/">
+                            <button><Backpack/> Back to home</button>
+                        </Link>
+                    </div>
                 </SidebarGroup>
             </SidebarContent>
 

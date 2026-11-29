@@ -25,8 +25,12 @@ export const getServiceById = async (serviceId: string) => {
 
 // get requests
 export const getTechnicianBookings = async (email: string) => {
-    const res = await fetch(
-        `${BASE_URL}/bookings?technicianEmail=${email}`
+    const token = getClientToken()
+    const res = await fetch(`${BASE_URL}/bookings?technicianEmail=${email}`, {
+        headers: {
+            authorization: `Bearer ${token}`,
+        },
+    }
     );
 
     if (!res.ok) {
@@ -68,9 +72,17 @@ export const getTechnicianDashboard = async (email: string) => {
     return res.json();
 };
 
+
+
+
 // Get admin users-page role api
 export const getAllUsers = async () => {
-    const res = await fetch(`${BASE_URL}/admin/users`);
+    const token = await getClientToken();
+    const res = await fetch(`${BASE_URL}/admin/users`, {
+        headers: {
+            authorization: `Bearer ${token}`,
+        }
+    });
     return res.json();
 };
 
@@ -82,13 +94,23 @@ export const getAllServices = async () => {
 
 //Admin -get booking-page
 export const getAllBookings = async () => {
-    const res = await fetch(`${BASE_URL}/admin/bookings`);
+    const token = await getClientToken();
+    const res = await fetch(`${BASE_URL}/admin/bookings`, {
+        headers: {
+            authorization: `Bearer ${token}`,
+        }
+    });
     return res.json();
 };
 
 // Admin - Get all transactions-page
 export const getAllTransactions = async () => {
-    const res = await fetch(`${BASE_URL}/admin/transactions`);
+    const token = await getClientToken();
+    const res = await fetch(`${BASE_URL}/admin/transactions`, {
+        headers: {
+            authorization: `Bearer ${token}`,
+        }
+    });
     return res.json();
 };
 

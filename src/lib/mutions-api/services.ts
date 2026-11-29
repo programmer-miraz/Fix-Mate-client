@@ -4,16 +4,19 @@ import { getClientToken } from "../token/client-token";
 
 
 
-
+//     const token = await getClientToken();
+// authorization: `Bearer ${token}`,
 // Use the project's existing backend URL. NEXT_PUBLIC_BETTER_AUTH already points
 // to the Express server, so it is used as a fallback when the other variable is absent.
 const BASE_URL = process.env.NEXT_PUBLIC_BETTER_AUTH
 
 export const createService = async (data: ServiceData) => {
+    const token = await getClientToken();
     const res = await fetch(`${BASE_URL}/services`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(data),
     });
@@ -27,14 +30,16 @@ export const createService = async (data: ServiceData) => {
 
 
 // Technician: turn a service availability ON / OFF
-export const updateServiceAvailability = async (
-    serviceId: string,
+export const updateServiceAvailability = async (serviceId: string,
     isAvailable: boolean
 ) => {
+
+    const token = await getClientToken();
     const res = await fetch(`${BASE_URL}/services/${serviceId}`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ isAvailable }),
     });
@@ -52,6 +57,7 @@ export const updateService = async (
     serviceId: string,
     data: Partial<MyService>
 ) => {
+    const token = await getClientToken();
     const res = await fetch(`${BASE_URL}/services/${serviceId}`, {
         method: "PATCH",
         headers: {
@@ -60,6 +66,7 @@ export const updateService = async (
         body: JSON.stringify({
             ...data,
             approvalStatus: "pending",
+            authorization: `Bearer ${token}`,
         }),
     });
 
@@ -72,9 +79,35 @@ export const updateService = async (
 
 /// Technician: Delete own service
 export const deleteService = async (serviceId: string) => {
+    const token = await getClientToken();
     const res = await fetch(`${BASE_URL}/services/${serviceId}`, {
         method: "DELETE",
+        headers: {
+            authorization: `Bearer ${token}`
+        },
     });
+
+    return res.json();
+};
+
+// Technician: move a booking to the next status (and optionally set final amount)
+export const updateBookingStatus = async (
+    bookingId: string,
+    data: { status: string; finalAmount?: number }
+) => {
+    const token = await getClientToken();
+    const res = await fetch(`${BASE_URL}/bookings/${bookingId}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(data),
+    });
+
+    if (!res.ok) {
+        throw new Error("Failed to update booking.");
+    }
 
     return res.json();
 };
@@ -95,25 +128,6 @@ export const createBooking = async (bookingData: object) => {
 };
 
 
-// Technician: move a booking to the next status (and optionally set final amount)
-export const updateBookingStatus = async (
-    bookingId: string,
-    data: { status: string; finalAmount?: number }
-) => {
-    const res = await fetch(`${BASE_URL}/bookings/${bookingId}`, {
-        method: "PATCH",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-    });
-
-    if (!res.ok) {
-        throw new Error("Failed to update booking.");
-    }
-
-    return res.json();
-};
 
 //customer request cencel korte parbe 
 export const cancelBooking = async (bookingId: string, email: string) => {
@@ -134,16 +148,19 @@ export const cancelBooking = async (bookingId: string, email: string) => {
     return res.json();
 };
 
+
 // admin role change user-page
 export const updateUserRole = async (
     id: string,
     role: string,
     adminEmail: string
 ) => {
+    const token = await getClientToken();
     const res = await fetch(`${BASE_URL}/admin/users/${id}/role`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ role, adminEmail }),
     });
@@ -151,15 +168,19 @@ export const updateUserRole = async (
     return res.json();
 };
 
+
+
 // Admin - Update service approval status
 export const updateServiceStatus = async (
     id: string,
     approvalStatus: string
 ) => {
+    const token = await getClientToken();
     const res = await fetch(`${BASE_URL}/admin/services/${id}/status`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ approvalStatus }),
     });
@@ -178,10 +199,12 @@ export const updateUserProfile = async (
         image: string;
     }
 ) => {
+    const token = getClientToken()
     const res = await fetch(`${BASE_URL}/users/${id}`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
+            authorization: `Berar ${token}`
         },
         body: JSON.stringify(profileData),
     });
