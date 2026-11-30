@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
+import Image from "next/image";
 
 export default function Hero() {
   return (
@@ -138,36 +139,17 @@ export default function Hero() {
               </div>
 
               {/* Device and tools on a blue-cyan gradient */}
-              <div className="relative mt-5 flex h-60 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-400 sm:h-72">
-                <div
-                  aria-hidden="true"
-                  className="absolute -left-12 -top-12 size-44 rounded-full bg-white/10"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute -bottom-16 -right-10 size-56 rounded-full bg-white/10"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute right-6 top-6 size-16 rounded-full border border-white/20"
-                />
 
-                <div className="relative flex items-center gap-3 sm:gap-5">
-                  <div className="rounded-2xl bg-white/15 p-4 shadow-inner backdrop-blur-sm">
-                    <Smartphone
-                      className="size-20 text-white sm:size-24"
-                      strokeWidth={1.2}
-                    />
-                  </div>
-                  <div className="flex flex-col gap-3">
-                    <div className="rounded-xl bg-white/15 p-2.5 backdrop-blur-sm">
-                      <Wrench className="size-7 text-white" />
-                    </div>
-                    <div className="rounded-xl bg-white/15 p-2.5 backdrop-blur-sm">
-                      <Laptop className="size-7 text-white" />
-                    </div>
-                  </div>
-                </div>
+
+              <div className="relative mt-5 h-60 w-full overflow-hidden rounded-2xl sm:h-72">
+                <Image
+                  src="/Image/herobenner.png"
+                  alt="FixMate home appliance repair service"
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                />
               </div>
 
               {/* Two small summary cards */}

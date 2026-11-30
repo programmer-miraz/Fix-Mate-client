@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import AuthLayout, { AuthFormFallback } from "@/components/auth/auth-layout";
 import SignUpForm from "@/components/auth/sign-up-form";
 
+
 export const metadata: Metadata = {
   title: "Sign Up | FixMate",
   description: "Create your FixMate account as a customer or technician.",
